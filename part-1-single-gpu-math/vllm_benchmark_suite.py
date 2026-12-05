@@ -3,7 +3,7 @@
 
 Drives a running vLLM OpenAI-compatible server (http://localhost:8000) and outputs
 ready-to-paste Markdown tables matching [BENCHMARK #2], [BENCHMARK #3], and [BENCHMARK #4]
-for Part 1 of "The Mathematics Behind LLM Inference" (https://pranavssh.in/posts/llm-inference-part-1-single-gpu-math/).
+for Part 1 of "The Mathematics Behind LLM Inference" (https://pranavssh.in/collections/math/llm-inference-part-1-single-gpu-math/).
 
 Requires: httpx (installed automatically with vllm; or `pip install httpx`).
 

@@ -1,6 +1,6 @@
 # GCP Benchmark Playbook — Part 1 (Single-GPU Inference Math)
 
-Copy-pasteable commands to reproduce the empirical benchmarks in **[Part 1 — Single-GPU Inference Math](https://pranavssh.in/posts/llm-inference-part-1-single-gpu-math/)**.
+Copy-pasteable commands to reproduce the empirical benchmarks in **[Part 1 — Single-GPU Inference Math](https://pranavssh.in/collections/math/llm-inference-part-1-single-gpu-math/)**.
 
 ---
 
