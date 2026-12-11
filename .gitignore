@@ -6,3 +6,10 @@ bench-venv/
 *.nsys-rep
 *.sqlite
 .DS_Store
+kernels/build/
+*.ncu-rep
+*.qdrep
+*.cubin
+*.ptx
+*.so
+.pytest_cache/
