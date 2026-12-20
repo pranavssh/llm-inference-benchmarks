@@ -1,6 +1,7 @@
 // pingpong.c - minimal RC verbs ping-pong over Soft-RoCE (or any RDMA NIC).
-//   server:  ./pingpong -d rxe0 -m send
+//   server:  ./pingpong -d rxe0 -m send -s 4096 -n 10000
 //   client:  ./pingpong -d rxe0 -m send -s 4096 -n 10000 <server-ip>
+// Both sides must use the same -s and -n; the program checks this after the TCP exchange.
 // -m send  : SEND/RECV both ways (two-sided)
 // -m write : RDMA WRITE_WITH_IMM both ways (one-sided data, imm wakes the peer)
 // Control info (QP number, GID, rkey, addr) is exchanged over a TCP socket.
@@ -17,7 +18,7 @@
 #define PORT "18515"
 static int GID_IDX = 1; /* -g; pick the RoCE v2 IPv4 entry shown by `show_gids` */
 
-struct conn { uint32_t qpn, psn, rkey; uint64_t addr; union ibv_gid gid; };
+struct conn { uint32_t qpn, psn, rkey, size, iters; uint64_t addr; union ibv_gid gid; };
 
 #define DIE(...) do { fprintf(stderr, __VA_ARGS__); fputc('\n', stderr); exit(1); } while (0)
 
@@ -99,10 +100,13 @@ int main(int argc, char **argv) {
     if (ibv_post_recv(qp, &rwr, &bad_r)) DIE("post_recv");
 
     /* 5. out-of-band exchange of addressing info */
-    struct conn mine = {.qpn = qp->qp_num, .psn = 0, .rkey = mr->rkey, .addr = (uintptr_t)rbuf}, theirs;
+    struct conn mine = {.qpn = qp->qp_num, .psn = 0, .rkey = mr->rkey, .size = size, .iters = iters, .addr = (uintptr_t)rbuf}, theirs;
     if (ibv_query_gid(ctx, 1, GID_IDX, &mine.gid)) DIE("query_gid");
     int fd = tcp_setup(host);
     exchange(fd, &mine, &theirs);
+    if (theirs.size != mine.size || theirs.iters != mine.iters)
+        DIE("-s/-n mismatch: local size=%u iters=%u, remote size=%u iters=%u (both sides must match)",
+            mine.size, mine.iters, theirs.size, theirs.iters);
 
     /* 6. RTR then RTS */
     struct ibv_qp_attr rtr = {.qp_state = IBV_QPS_RTR, .path_mtu = IBV_MTU_1024,
