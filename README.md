@@ -8,6 +8,7 @@ Reproducible PyTorch microbenchmarks, vLLM streaming load generators, and Google
 | :--- | :--- | :--- |
 | [`part-1-single-gpu-math/`](part-1-single-gpu-math/) | [Part 1 — Single-GPU Inference Math](https://pranavssh.in/collections/math/llm-inference-part-1-single-gpu-math/) | Roofline microbenchmark (`roofline_microbench.py`), vLLM TTFT/TPOT/prefix-cache/concurrency suite (`vllm_benchmark_suite.py`), and GCP VM playbook |
 | `part-2-multi-gpu-math/` *(Upcoming)* | Part 2 — Multi-GPU Inference Math | Tensor Parallelism & PCIe Gen5 / P2P collective benchmarks |
+| [`rdma-soft-roce-lab/`](rdma-soft-roce-lab/) | RDMA verbs on Soft-RoCE *(post in progress)* | Soft-RoCE setup script, a C verbs ping-pong (SEND and WRITE_WITH_IMM), and perftest runners. No RDMA hardware needed |
 | `part-3-elastic-serving/` *(Upcoming)* | Part 3 — Elastic GPU Serving & Cold-Start Economics | Cold-start & snapshot-resume I/O benchmarks |
 
 ## Quickstart
